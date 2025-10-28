@@ -1,6 +1,5 @@
-
 import { GoogleGenAI, Modality } from "@google/genai";
-import { GEMINI_PROMPT } from '../constants';
+import { GEMINI_PROMPT_WITH_BANNER, GEMINI_PROMPT_WITHOUT_BANNER } from '../constants';
 
 const fileToGenerativePart = (base64Data: string, mimeType: string) => {
   return {
@@ -11,7 +10,7 @@ const fileToGenerativePart = (base64Data: string, mimeType: string) => {
   };
 };
 
-export async function transformImage(base64Data: string, mimeType: string): Promise<string> {
+export async function transformImage(base64Data: string, mimeType: string, withBanner: boolean, seed?: number): Promise<string> {
   if (!process.env.API_KEY) {
     throw new Error("API_KEY environment variable is not set");
   }
@@ -20,7 +19,8 @@ export async function transformImage(base64Data: string, mimeType: string): Prom
 
   try {
     const imagePart = fileToGenerativePart(base64Data, mimeType);
-    const textPart = { text: GEMINI_PROMPT };
+    const prompt = withBanner ? GEMINI_PROMPT_WITH_BANNER : GEMINI_PROMPT_WITHOUT_BANNER;
+    const textPart = { text: prompt };
 
     const response = await ai.models.generateContent({
       model: 'gemini-2.5-flash-image',
@@ -29,6 +29,7 @@ export async function transformImage(base64Data: string, mimeType: string): Prom
       },
       config: {
           responseModalities: [Modality.IMAGE],
+          ...(seed && { seed: seed }),
       },
     });
 

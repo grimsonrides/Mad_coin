@@ -1,9 +1,20 @@
 import React from 'react';
 
-const Spinner: React.FC = () => {
+interface SpinnerProps {
+  size?: string;
+}
+
+const Spinner: React.FC<SpinnerProps> = ({ size = 'w-24 h-24' }) => {
+  // A simple check to see if we should render the compact version for buttons
+  const isSmall = size.includes('w-5') || size.includes('h-5');
+  const text = isSmall ? '$' : 'MADMAN';
+  const fontSizeClass = isSmall ? 'text-xl' : 'text-5xl';
+
   return (
-    <div className="flex justify-center items-center">
-      <div className="w-24 h-24 border-8 border-dashed rounded-full animate-spin border-primary-blue"></div>
+    <div className={`flex justify-center items-center ${size} relative`} role="status" aria-label="Loading...">
+      <div className={`glitch-text font-sans tracking-widest ${fontSizeClass}`} data-text={text}>
+        {text}
+      </div>
     </div>
   );
 };
