@@ -1,5 +1,5 @@
 {
-  "name": "Copy of MAD Portrait Maker",
-  "description": "A creative web app where users upload a portrait photo and receive a transformed “mad” version in the whimsical style of Alice in Wonderland’s Mad Hatter using Gemini.",
+  "name": "MADMAN Portrait Maker",
+  "description": "A creative web app where users upload a portrait photo and receive a transformed version with a \"MADMAN\" banner over their eyes, in the style of someone obsessively mad about the markets and the world.",
   "requestFramePermissions": []
 }

@@ -65,11 +65,11 @@ const App: React.FC = () => {
       try {
         const response = await fetch(imageUrl);
         const blob = await response.blob();
-        const file = new File([blob], 'mad_portrait.png', { type: 'image/png' });
+        const file = new File([blob], 'madman_portrait.png', { type: 'image/png' });
         if (navigator.share) {
           await navigator.share({
-            title: 'My MAD Portrait!',
-            text: 'Check out my whimsical new portrait created with the MAD Portrait Maker!',
+            title: 'My MADMAN Portrait!',
+            text: 'Check out my new portrait from the MADMAN Portrait Maker!',
             files: [file],
           });
         } else {
@@ -88,7 +88,7 @@ const App: React.FC = () => {
         return (
           <div className="text-center text-light-gray">
             <Spinner />
-            <h2 className="font-display text-4xl mt-6 animate-pulse">Brewing Madness… ☕</h2>
+            <h2 className="font-display text-4xl mt-6 animate-pulse">Unleashing the MADMAN... ⚡</h2>
             <p className="mt-2">Please wait while your portrait transforms.</p>
           </div>
         );
@@ -97,7 +97,7 @@ const App: React.FC = () => {
           <div className="flex flex-col items-center">
             <PolaroidFrame imageUrl={generatedImageUrl} />
             <div className="flex space-x-4 mt-8">
-              <a href={generatedImageUrl} download="mad_portrait.png" className="w-full">
+              <a href={generatedImageUrl} download="madman_portrait.png" className="w-full">
                 <Button>
                   <DownloadIcon /> Download
                 </Button>
@@ -123,11 +123,11 @@ const App: React.FC = () => {
       default:
         return (
           <div className="text-center text-light-gray">
-            <h1 className="font-display text-6xl md:text-7xl">🎩 Welcome to MAD Portrait Maker</h1>
-            <p className="mt-4 text-lg">Upload your photo and discover your inner madness.</p>
+            <h1 className="font-display text-6xl md:text-7xl">Welcome to the MADMAN Portrait Maker</h1>
+            <p className="mt-4 text-lg">Upload your photo and reveal your inner MADMAN.</p>
             <div className="mt-12">
               <Button onClick={triggerFileSelect} className="text-xl px-8 py-4">
-                Upload Your Photo to Go MAD 🎩
+                Upload Your Photo & Become a MADMAN
               </Button>
               <input
                 type="file"
